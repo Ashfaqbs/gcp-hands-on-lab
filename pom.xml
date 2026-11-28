@@ -93,6 +93,12 @@
 			<groupId>com.google.cloud</groupId>
 			<artifactId>google-cloud-bigquerydatatransfer</artifactId>
 		</dependency>
+		<!-- _13_pubsub (PubSubLifecycleDemo) - topics, subscriptions, publish
+		     and pull. Version comes from the libraries-bom import. -->
+		<dependency>
+			<groupId>com.google.cloud</groupId>
+			<artifactId>google-cloud-pubsub</artifactId>
+		</dependency>
 		<!-- _08_genai (GeminiPromptDemo, SimpleRagDemo, SimpleAgentDemo) -
 		     the modern unified Gemini SDK, NOT covered by libraries-bom,
 		     hence the explicit <version> pin. -->
