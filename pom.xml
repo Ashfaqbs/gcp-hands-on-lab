@@ -99,6 +99,13 @@
 			<groupId>com.google.cloud</groupId>
 			<artifactId>google-cloud-pubsub</artifactId>
 		</dependency>
+		<!-- _14_scheduler (SchedulerJobSetup, SchedulerJobTeardown) - creates
+		     and deletes Cloud Scheduler jobs. Version comes from the
+		     libraries-bom import. -->
+		<dependency>
+			<groupId>com.google.cloud</groupId>
+			<artifactId>google-cloud-scheduler</artifactId>
+		</dependency>
 		<!-- _08_genai (GeminiPromptDemo, SimpleRagDemo, SimpleAgentDemo) -
 		     the modern unified Gemini SDK, NOT covered by libraries-bom,
 		     hence the explicit <version> pin. -->
