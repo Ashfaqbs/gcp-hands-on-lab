@@ -106,6 +106,61 @@
 			<groupId>com.google.cloud</groupId>
 			<artifactId>google-cloud-scheduler</artifactId>
 		</dependency>
+		<!-- _15_dataflow (OrderTotalsPipeline) - Apache Beam SDK, the
+		     programming model the pipeline is written against. Not covered
+		     by libraries-bom (it's Apache, not a Google client library),
+		     hence the explicit <version> pin - verify the latest stable at
+		     https://beam.apache.org/get-started/downloads/ before relying
+		     on this one. -->
+		<dependency>
+			<groupId>org.apache.beam</groupId>
+			<artifactId>beam-sdks-java-core</artifactId>
+			<version>2.73.0</version>
+		</dependency>
+		<!-- _15_dataflow (OrderTotalsPipeline) - the DataflowRunner, the
+		     engine that actually executes the Beam pipeline above on GCP.
+		     Swapping this dependency for beam-runners-flink or
+		     beam-runners-spark is what "using Flink/Spark as the engine
+		     instead" would look like - same pipeline code either way. -->
+		<dependency>
+			<groupId>org.apache.beam</groupId>
+			<artifactId>beam-runners-google-cloud-dataflow-java</artifactId>
+			<version>2.73.0</version>
+		</dependency>
+		<!-- _15_dataflow (OrderTotalsPipeline) - KafkaIO, the Beam connector
+		     this pipeline reads its input from. -->
+		<dependency>
+			<groupId>org.apache.beam</groupId>
+			<artifactId>beam-sdks-java-io-kafka</artifactId>
+			<version>2.73.0</version>
+		</dependency>
+		<!-- _15_dataflow (OrderTotalsPipeline) - KafkaIO's actual wire
+		     client, not managed by any BOM here, hence the explicit pin. -->
+		<dependency>
+			<groupId>org.apache.kafka</groupId>
+			<artifactId>kafka-clients</artifactId>
+			<version>3.8.0</version>
+		</dependency>
+		<!-- _15_dataflow (OrderTotalsPipeline) - JdbcIO, the Beam connector
+		     this pipeline writes its output through, to the same Postgres
+		     instance _04_cloudsql already uses (org.postgresql:postgresql
+		     above is JdbcIO's actual driver - no new DB dependency needed). -->
+		<dependency>
+			<groupId>org.apache.beam</groupId>
+			<artifactId>beam-sdks-java-io-jdbc</artifactId>
+			<version>2.73.0</version>
+		</dependency>
+		<!-- _15_dataflow (DataflowJobControl) - the Dataflow REST API
+		     client (list/get/cancel/drain jobs). Discovery-based, same
+		     family as google-api-services-iam below, NOT covered by
+		     libraries-bom, hence the explicit <version> pin - verify the
+		     latest revision at https://search.maven.org before relying on
+		     this one. -->
+		<dependency>
+			<groupId>com.google.apis</groupId>
+			<artifactId>google-api-services-dataflow</artifactId>
+			<version>v1b3-rev20250519-2.0.0</version>
+		</dependency>
 		<!-- _08_genai (GeminiPromptDemo, SimpleRagDemo, SimpleAgentDemo) -
 		     the modern unified Gemini SDK, NOT covered by libraries-bom,
 		     hence the explicit <version> pin. -->
