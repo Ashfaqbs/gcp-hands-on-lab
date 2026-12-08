@@ -106,6 +106,22 @@
 			<groupId>com.google.cloud</groupId>
 			<artifactId>google-cloud-scheduler</artifactId>
 		</dependency>
+		<!-- _16_workflows (WorkflowSetup, WorkflowTeardown) - creates and
+		     deletes workflow DEFINITIONS. Version comes from the
+		     libraries-bom import. -->
+		<dependency>
+			<groupId>com.google.cloud</groupId>
+			<artifactId>google-cloud-workflows</artifactId>
+		</dependency>
+		<!-- _16_workflows (WorkflowRunDemo) - triggers and polls workflow
+		     EXECUTIONS (one run of a definition) - a separate API/client
+		     from google-cloud-workflows above, same split as Scheduler's
+		     "job definition" vs an actual firing. Version comes from the
+		     libraries-bom import. -->
+		<dependency>
+			<groupId>com.google.cloud</groupId>
+			<artifactId>google-cloud-workflow-executions</artifactId>
+		</dependency>
 		<!-- _15_dataflow (OrderTotalsPipeline) - Apache Beam SDK, the
 		     programming model the pipeline is written against. Not covered
 		     by libraries-bom (it's Apache, not a Google client library),
